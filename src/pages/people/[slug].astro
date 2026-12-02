@@ -30,7 +30,7 @@ const attorneySchema = {
   name: person.data.name,
   jobTitle: person.data.role,
   worksFor: { '@type': 'LegalService', name: SITE.name },
-  knowsLanguage: person.data.languages,
+  ...(person.data.languages ? { knowsLanguage: person.data.languages } : {}),
 };
 ---
 
@@ -48,7 +48,7 @@ const attorneySchema = {
           alt={`Portrait of ${person.data.name}`}
           class="profile__photo"
           width="400"
-          height="493"
+          height="500"
           loading="eager"
           decoding="async"
         />
@@ -63,24 +63,32 @@ const attorneySchema = {
           <div class="prose profile__bio">
             <Content />
           </div>
-          <dl class="profile__details">
-            <div>
-              <dt>Education</dt>
-              <dd>
-                <ul>
-                  {person.data.education.map((edu) => <li>{edu}</li>)}
-                </ul>
-              </dd>
-            </div>
-            <div>
-              <dt>Bar enrolment</dt>
-              <dd>{person.data.barYear}</dd>
-            </div>
-            <div>
-              <dt>Languages</dt>
-              <dd>{person.data.languages.join(', ')}</dd>
-            </div>
-          </dl>
+          {(person.data.education?.length || person.data.barYear || person.data.languages?.length) && (
+            <dl class="profile__details">
+              {person.data.education && person.data.education.length > 0 && (
+                <div>
+                  <dt>Education</dt>
+                  <dd>
+                    <ul>
+                      {person.data.education.map((edu) => <li>{edu}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              )}
+              {person.data.barYear && (
+                <div>
+                  <dt>Bar enrolment</dt>
+                  <dd>{person.data.barYear}</dd>
+                </div>
+              )}
+              {person.data.languages && person.data.languages.length > 0 && (
+                <div>
+                  <dt>Languages</dt>
+                  <dd>{person.data.languages.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
+          )}
           <a href="/contact" class="text-link">Get in touch →</a>
         </div>
       </div>
@@ -124,8 +132,9 @@ const attorneySchema = {
   .profile__photo {
     width: 100%;
     border-radius: var(--radius-card);
-    aspect-ratio: 3 / 3.4;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
+    object-position: center top;
     background-color: var(--color-card-border);
   }
 
@@ -134,7 +143,7 @@ const attorneySchema = {
       display: block;
       max-width: 14rem;
       margin-inline: auto;
-      aspect-ratio: 3 / 3.2;
+      aspect-ratio: 2 / 3;
     }
   }
 

@@ -1,16 +1,5 @@
 import { defineCollection, z } from 'astro:content';
 
-const practiceAreas = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    icon: z.enum(['home', 'briefcase', 'users', 'scale']),
-    summary: z.string(),
-    order: z.number(),
-    category: z.enum(['Property', 'Corporate', 'Family', 'Disputes']).optional(),
-  }),
-});
-
 const people = defineCollection({
   type: 'content',
   schema: z.object({
@@ -18,11 +7,10 @@ const people = defineCollection({
     role: z.string(),
     photo: z.string(),
     focusAreas: z.array(z.string()),
-    education: z.array(z.string()),
-    barYear: z.number(),
-    languages: z.array(z.string()),
+    education: z.array(z.string()).optional(),
+    barYear: z.number().optional(),
+    languages: z.array(z.string()).optional(),
     order: z.number(),
-    practiceAreaSlugs: z.array(z.string()).optional(),
   }),
 });
 
@@ -39,7 +27,6 @@ const insights = defineCollection({
 });
 
 export const collections = {
-  'practice-areas': practiceAreas,
   people,
   insights,
 };

@@ -5,7 +5,9 @@ import ContactForm from '../components/ContactForm.astro';
 import { SITE } from '../data/site';
 
 const canonicalUrl = new URL('/contact', Astro.site).href;
-const mapQuery = encodeURIComponent(`${SITE.address.line2}, ${SITE.address.region}`);
+const mapQuery = encodeURIComponent(
+  `${SITE.address.line1}, ${SITE.address.line2}, ${SITE.address.line3}`
+);
 ---
 
 <PageLayout
@@ -29,13 +31,15 @@ const mapQuery = encodeURIComponent(`${SITE.address.line2}, ${SITE.address.regio
             {SITE.tagline}<br />
             {SITE.address.line1}<br />
             {SITE.address.line2}<br />
-            {SITE.address.region}
+            {SITE.address.line3}
           </address>
 
           <ul class="contact__details">
             <li>
               <span class="contact__label">Phone</span>
-              <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a>
+              {SITE.phones.map((phone) => (
+                <a href={`tel:${phone.href}`}>{phone.label}</a>
+              ))}
             </li>
             <li>
               <span class="contact__label">Email</span>
@@ -107,6 +111,10 @@ const mapQuery = encodeURIComponent(`${SITE.address.line2}, ${SITE.address.regio
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .contact__details li a + a {
+    margin-top: 0.15rem;
   }
 
   .contact__label {

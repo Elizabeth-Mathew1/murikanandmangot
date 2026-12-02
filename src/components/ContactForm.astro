@@ -1,6 +1,6 @@
 <form
   class="contact-form"
-  action="https://formspree.io/f/PLACEHOLDER"
+  action="https://formspree.io/f/mqpqrndo"
   method="POST"
 >
   <p class="contact-form__eyebrow eyebrow eyebrow--light">Get in Touch</p>
@@ -19,18 +19,6 @@
   <div class="contact-form__field">
     <label for="phone">Phone Number</label>
     <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91" />
-  </div>
-
-  <div class="contact-form__field">
-    <label for="matter">Matter Type</label>
-    <select id="matter" name="matter" required>
-      <option value="" disabled selected>Select a practice area</option>
-      <option value="Property & Land">Property & Land</option>
-      <option value="Corporate & Commercial">Corporate & Commercial</option>
-      <option value="Family & Succession">Family & Succession</option>
-      <option value="Disputes & Litigation">Disputes & Litigation</option>
-      <option value="Other">Other</option>
-    </select>
   </div>
 
   <div class="contact-form__field">
@@ -67,7 +55,6 @@
   }
 
   .contact-form__field input,
-  .contact-form__field select,
   .contact-form__field textarea {
     background-color: var(--color-card-bg);
     border: 1px solid var(--color-card-border);
@@ -83,7 +70,6 @@
   }
 
   .contact-form__field input:focus,
-  .contact-form__field select:focus,
   .contact-form__field textarea:focus {
     outline: none;
     border-color: var(--color-gold);

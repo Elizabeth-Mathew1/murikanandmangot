@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
         {SITE.tagline}<br />
         {SITE.address.line1}<br />
         {SITE.address.line2}<br />
-        {SITE.address.region}
+        {SITE.address.line3}
       </p>
     </div>
     <div class="footer__col">
@@ -28,7 +28,9 @@ const year = new Date().getFullYear();
     <div class="footer__col">
       <p class="footer__heading">Get in Touch</p>
       <ul class="footer__contact">
-        <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>
+        {SITE.phones.map((phone) => (
+          <li><a href={`tel:${phone.href}`}>{phone.label}</a></li>
+        ))}
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         <li class="footer__hours">{SITE.hours}</li>
       </ul>

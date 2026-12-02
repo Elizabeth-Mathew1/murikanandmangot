@@ -1,0 +1,112 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import { MILESTONES } from '../data/milestones';
+
+interface Props {
+  variant?: 'ivory' | 'sage';
+}
+
+const { variant = 'ivory' } = Astro.props;
+const sectionClass =
+  variant === 'sage'
+    ? 'section section--sage'
+    : 'section section--ivory section--border-top';
+---
+
+<section class={sectionClass}>
+  <div class="container">
+    <SectionHeading
+      eyebrow="Our History"
+      heading="Milestones"
+      align="center"
+      variant={variant === 'sage' ? 'sage' : undefined}
+    />
+    <ol class="timeline">
+      {MILESTONES.map((item) => (
+        <li class="timeline__item">
+          <span class="timeline__marker" aria-hidden="true">
+            <span class="timeline__dot"></span>
+          </span>
+          <div class="timeline__content">
+            <p class="timeline__year">{item.year}</p>
+            <p class="timeline__text">{item.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+    max-width: 40rem;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .timeline__item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    bottom: calc(-1 * var(--space-6));
+    left: 4px;
+    width: 2px;
+    background-color: var(--color-gold-hairline);
+  }
+
+  .timeline__item:last-child::before {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    bottom: 0.25rem;
+    left: 4px;
+    border-left: 2px dotted var(--color-gold-hairline);
+  }
+
+  .timeline__marker {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 10px;
+    margin-top: 0.375rem;
+  }
+
+  .timeline__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-gold);
+    box-shadow: 0 0 0 4px var(--color-ivory);
+  }
+
+  :global(.section--sage) .timeline__dot {
+    box-shadow: 0 0 0 4px var(--color-sage);
+  }
+
+  .timeline__year {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline__text {
+    font-size: var(--text-body);
+    line-height: var(--leading-prose);
+    color: var(--color-body);
+  }
+</style>

@@ -3,23 +3,37 @@ import PageLayout from '../layouts/PageLayout.astro';
 import Hero from '../components/Hero.astro';
 import CredibilityStrip from '../components/CredibilityStrip.astro';
 import SectionHeading from '../components/SectionHeading.astro';
-import PracticeAreaCard from '../components/PracticeAreaCard.astro';
-import PersonCard from '../components/PersonCard.astro';
+import Milestones from '../components/Milestones.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { getCollection } from 'astro:content';
 import { contentSlug } from '../utils/content';
 import { SITE } from '../data/site';
 
-const practiceAreas = (await getCollection('practice-areas')).sort(
-  (a, b) => a.data.order - b.data.order
-);
-const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 const insights = (await getCollection('insights'))
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
   .slice(0, 3);
 
 const canonicalUrl = new URL('/', Astro.site).href;
+
+const founders = [
+  {
+    name: 'Late Jacob Murikan',
+    role: 'Founder',
+    photo: '/images/team/jacob-murikan.jpg',
+    width: 400,
+    height: 500,
+    bio: 'An advocate of long standing before the High Court of Kerala, Late Jacob Murikan guided the firm with a steady focus on careful counsel, clear communication, and the practical needs of clients in Ernakulam and beyond.',
+  },
+  {
+    name: 'Mangot Ramakrishnan',
+    role: 'Founder',
+    photo: '/images/team/ramakrishnan.jpg',
+    width: 400,
+    height: 500,
+    bio: 'With decades of experience across property, commercial, and dispute matters, Mangot Ramakrishnan brings a measured approach to legal work — attentive to detail, grounded in local practice, and committed to serving individuals and businesses with discretion.',
+  },
+];
 
 const approachItems = [
   {
@@ -39,7 +53,7 @@ const approachItems = [
 
 <PageLayout
   title="Home"
-  description="Murikan & Mangot — advocates in Ernakulam, Kochi, Kerala. Trusted counsel in property, corporate, family, and litigation matters."
+  description="Murikan & Mangot — advocates in Ernakulam, Kochi, Kerala. Trusted counsel before the High Court of Kerala."
   canonicalUrl={canonicalUrl}
   transparentNav={true}
   preloadHero={true}
@@ -75,7 +89,7 @@ const approachItems = [
             {SITE.name} is a law firm based in Ernakulam, Kochi, practising before the High Court of Kerala. We bring a measured, personal approach to legal counsel — listening carefully, advising clearly, and working with discretion at every stage.
           </p>
           <p>
-            Our practice spans property, corporate, family, and litigation matters. Whether you are an individual navigating a personal legal question or a business managing regulatory complexity, we are here to help you find clarity.
+            Whether you are an individual navigating a personal legal question or a business managing regulatory complexity, we are here to help you find clarity across a wide range of matters.
           </p>
         </div>
         <a href="/about" class="text-link intro__link">Learn more about us →</a>
@@ -90,26 +104,6 @@ const approachItems = [
           loading="lazy"
           decoding="async"
         />
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--ivory">
-    <div class="container">
-      <SectionHeading
-        eyebrow="Practice Areas"
-        heading="How we can help"
-        align="center"
-      />
-      <div class="grid-4">
-        {practiceAreas.map((area) => (
-          <PracticeAreaCard
-            title={area.data.title}
-            slug={contentSlug(area.id)}
-            icon={area.data.icon}
-            summary={area.data.summary}
-          />
-        ))}
       </div>
     </div>
   </section>
@@ -134,27 +128,37 @@ const approachItems = [
     </div>
   </section>
 
+  <Milestones />
+
   <section class="section section--ivory section--border-top">
     <div class="container">
       <SectionHeading
         eyebrow="Our People"
-        heading="The team behind the work"
+        heading="Founders"
         align="center"
       />
-      <div class="grid-4 grid-4--people">
-        {people.map((person) => (
-          <PersonCard
-            name={person.data.name}
-            slug={contentSlug(person.id)}
-            role={person.data.role}
-            photo={person.data.photo}
-            focusAreas={person.data.focusAreas}
-          />
+      <div class="founders">
+        {founders.map((founder) => (
+          <article class="founder">
+            <div class="founder__image-wrap">
+              <img
+                src={founder.photo}
+                alt={`Portrait of ${founder.name}`}
+                class="founder__image"
+                width={founder.width}
+                height={founder.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="founder__body">
+              <h3 class="founder__name">{founder.name}</h3>
+              <p class="founder__role">{founder.role}</p>
+              <p class="founder__bio">{founder.bio}</p>
+            </div>
+          </article>
         ))}
       </div>
-      <p class="people-cta">
-        <a href="/people" class="text-link">Meet the full team →</a>
-      </p>
     </div>
   </section>
 
@@ -262,9 +266,65 @@ const approachItems = [
     color: var(--color-body);
   }
 
-  .people-cta {
+  .founders {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    max-width: 42rem;
+    margin-inline: auto;
+    align-items: start;
+  }
+
+  @media (min-width: 640px) {
+    .founders {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+
+  .founder__image-wrap {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .founder__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    border: 0;
+  }
+
+  .founder__body {
+    margin-top: var(--space-2);
     text-align: center;
-    margin-top: var(--space-6);
+  }
+
+  .founder__name {
+    font-size: var(--text-h3);
+    color: var(--color-ink);
+  }
+
+  .founder__role {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-gold);
+    margin-top: 0.375rem;
+  }
+
+  .founder__bio {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-body);
+    margin-top: var(--space-2);
+    text-align: left;
   }
 
   .insights-header {

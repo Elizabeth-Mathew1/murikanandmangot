@@ -28,7 +28,7 @@ const focus = focusAreas.join(', ');
       <a href={`/people/${slug}`}>{name}</a>
     </h3>
     <p class="person-card__role">{role}</p>
-    <p class="person-card__focus">{focus}</p>
+    {focus && <p class="person-card__focus">{focus}</p>}
     <a href={`/people/${slug}`} class="text-link person-card__link">View profile →</a>
   </div>
 </article>
@@ -42,14 +42,15 @@ const focus = focusAreas.join(', ');
 
   .person-card__image {
     width: 100%;
-    aspect-ratio: 3 / 3.4;
+    aspect-ratio: 2 / 3;
     object-fit: cover;
+    object-position: center top;
     background-color: var(--color-card-border);
   }
 
   @media (max-width: 767px) {
     .person-card__image {
-      aspect-ratio: 3 / 3.1;
+      aspect-ratio: 2 / 3;
     }
   }
 
